@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+
+
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+  background-image: 
+    linear-gradient(313deg, rgba(77, 77, 77,0.025) 0%, rgba(77, 77, 77,0.025) 25%,rgba(42, 42, 42,0.025) 25%, rgba(42, 42, 42,0.025) 38%,rgba(223, 223, 223,0.025) 38%, rgba(223, 223, 223,0.025) 75%,rgba(36, 36, 36,0.025) 75%, rgba(36, 36, 36,0.025) 100%),
+    linear-gradient(141deg, rgba(128, 128, 128,0.025) 0%, rgba(128, 128, 128,0.025) 34%,rgba(212, 212, 212,0.025) 34%, rgba(212, 212, 212,0.025) 57%,rgba(25, 25, 25,0.025) 57%, rgba(25, 25, 25,0.025) 89%,rgba(135, 135, 135,0.025) 89%, rgba(135, 135, 135,0.025) 100%),
+    linear-gradient(338deg, rgba(55, 55, 55,0.025) 0%, rgba(55, 55, 55,0.025) 14%,rgba(209, 209, 209,0.025) 14%, rgba(209, 209, 209,0.025) 60%,rgba(245, 245, 245,0.025) 60%, rgba(245, 245, 245,0.025) 69%,rgba(164, 164, 164,0.025) 69%, rgba(164, 164, 164,0.025) 100%),
+    linear-gradient(346deg, rgba(248, 248, 248,0.025) 0%, rgba(248, 248, 248,0.025) 32%,rgba(148, 148, 148,0.025) 32%, rgba(148, 148, 148,0.025) 35%,rgba(202, 202, 202,0.025) 35%, rgba(202, 202, 202,0.025) 51%,rgba(181, 181, 181,0.025) 51%, rgba(181, 181, 181,0.025) 100%),
+    linear-gradient(189deg, rgba(36,36,36,0.5),rgba(36,36,36,0.5));
+
+  background-size: 100vw 100vh;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 3fr 1fr;
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 3fr 1fr;
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+}
+
+.grid-item {
+  background-color: whitesmoke;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-align: center;
+  padding: 20px;
+}
+
+.grid-item.large {
+  grid-row: 1;
+}
+
+.grid-item.small {
+  grid-row: 2;
+}
+
+/* GeistText.css */
+
+@font-face {
+  font-family: "Geist";
+  src: url("https://pham.codes/d/GeistVF.woff2") format("woff2");
+}
+
+.containerT {
+  @apply rounded-2xl flex flex-col items-start justify-around border-2 p-7;
+
+}
+
+.containerT div {
+  font-size: calc( (100vw - 64px)/(1280 - 64) * (158 - 96) + 96px); /* Увеличили с 64px до 96px */
+  margin: 0;
+  line-height: 0.9;
+  /* Убраны статические цвета - теперь через Tailwind */
+  --wght-min: 162;
+  --wght-max: 740;
+}
+
+/* Универсальный CSS для градиентного текста */
+.text-gradient {
+  background-color: white;
+  background-image: linear-gradient(0deg, #111 70%, white);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: currentColor;
+  -moz-background-clip: text;
+  -moz-text-fill-color: currentColor;
+  background-clip: text;
+  text-fill-color: currentColor;
+}
+
+.containerT div.text-gradient {
+  /* Переопределяем для контейнера */
+  -webkit-text-fill-color: var(--current-color, currentColor);
+  -moz-text-fill-color: var(--current-color, currentColor);
+  text-fill-color: var(--current-color, currentColor);
+}
+
+.containerT div > div {
+  display: block;
+  animation: breath 1s alternate cubic-bezier(0.37, 0, 0.63, 1);
+  -webkit-animation: breath 1s alternate cubic-bezier(0.37, 0, 0.63, 1);
+  -moz-animation: breath 1s alternate cubic-bezier(0.37, 0, 0.63, 1);
+  -o-animation: breath 1s alternate cubic-bezier(0.37, 0, 0.63, 1);
+  -ms-animation: breath 1s alternate cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: forwards;
+  -webkit-animation-iteration-count: forwards;
+  -moz-animation-iteration-count: forwards;
+  -o-animation-iteration-count: forwards;
+  -ms-animation-iteration-count: forwards;
+  animation-delay: 0.5s;
+  -webkit-animation-delay: 0.5s;
+  -moz-animation-delay: 0.5s;
+  -o-animation-delay: 0.5s;
+  -ms-animation-delay: 0.5s;
+  animation-fill-mode: both;
+  -webkit-animation-fill-mode: both;
+  -moz-animation-fill-mode: both;
+  -o-animation-fill-mode: both;
+  -ms-animation-fill-mode: both;
+}
+
+.containerT span {
+  display: inline-block;
+}
+
+@keyframes breath {
+  0% {
+    font-variation-settings: "wght" var(--wght-min);
+  }
+  100% {
+    font-variation-settings: "wght" var(--wght-max);
+  }
+}

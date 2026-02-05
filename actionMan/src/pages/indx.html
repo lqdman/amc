@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>HIP HOP KIDS — интерактивное шоу</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #111;
+      background: #f6f6f6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* GLOBAL */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      background: #ff2c2c;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #d81f1f;
+    }
+
+    /* HEADER */
+    .header {
+      background: #000;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .header__nav a {
+      margin: 0 15px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .header__nav a:hover {
+      opacity: 1;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #000, #1a1a1a);
+      color: #fff;
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .hero__title {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    .hero__subtitle {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+
+    /* PROGRAM */
+    .program {
+      padding: 100px 0;
+      background: #fff;
+    }
+
+    .program__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .program__item {
+      background: #f2f2f2;
+      padding: 30px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* WHY */
+    .why {
+      padding: 100px 0;
+      background: #111;
+      color: #fff;
+    }
+
+    .why__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .why__card {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .why__card h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .why__card ul {
+      padding-left: 20px;
+    }
+
+    .why__card li {
+      margin-bottom: 8px;
+    }
+
+    .why__highlight {
+      background: #ff2c2c;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .why__highlight strong {
+      font-size: 22px;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      padding: 100px 0;
+      background: #fff;
+    }
+
+    .reviews__list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    blockquote {
+      background: #f2f2f2;
+      padding: 30px;
+      border-radius: 12px;
+      font-style: italic;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 100px 0;
+      background: #f6f6f6;
+    }
+
+    .faq__item {
+      max-width: 800px;
+      margin: 0 auto 30px;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+    }
+
+    .faq__item h3 {
+      margin-bottom: 10px;
+    }
+
+    /* CONTACTS */
+    .contacts {
+      padding: 100px 0;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .contacts p {
+      margin-bottom: 15px;
+    }
+
+    .contacts__actions {
+      margin-top: 30px;
+    }
+
+    .contacts__actions a {
+      margin: 0 10px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #000;
+      color: #aaa;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero__title {
+        font-size: 38px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__logo">PRO ACTION</div>
+      <nav class="header__nav">
+        <a href="#program">Программа</a>
+        <a href="#why">Почему</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">HIP HOP KIDS</h1>
+      <p class="hero__subtitle">
+        Детская интерактивная шоу-программа от чемпионов по брейк-дансу
+      </p>
+      <a href="#buy" class="btn">Купить билет — 350 ₽</a>
+    </div>
+  </section>
+
+  <section class="program" id="program">
+    <div class="container">
+      <h2 class="section-title">В программе</h2>
+      <div class="program__grid">
+        <div class="program__item">Брейк-данс шоу</div>
+        <div class="program__item">Мастер-классы</div>
+        <div class="program__item">Рэп и битбокс</div>
+        <div class="program__item">Фотосессия</div>
+        <div class="program__item">Подарки детям</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="container">
+      <h2 class="section-title">Почему стоит прийти?</h2>
+
+      <div class="why__grid">
+        <div class="why__card">
+          <h3>Профессионалы</h3>
+          <ul>
+            <li>Чемпионы</li>
+            <li>Опытные ведущие</li>
+            <li>Настоящая сцена</li>
+          </ul>
+        </div>
+
+        <div class="why__card">
+          <h3>Интерактив</h3>
+          <p>Дети участвуют, а не просто смотрят</p>
+        </div>
+
+        <div class="why__card">
+          <h3>Любой возраст</h3>
+          <p>Безопасно и интересно всем</p>
+        </div>
+
+        <div class="why__card">
+          <h3>Эмоции</h3>
+          <p>Фото, видео и подарки</p>
+        </div>
+      </div>
+
+      <div class="why__highlight">
+        <strong>Не просто шоу — а развивающий опыт</strong>
+      </div>
+
+      <div style="text-align:center">
+        <a href="#buy" class="btn">Купить билет — 350 ₽</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Отзывы родителей</h2>
+      <div class="reviews__list">
+        <blockquote>«Ребёнок в восторге!»</blockquote>
+        <blockquote>«Интерактив — огонь!»</blockquote>
+        <blockquote>«Лучшее шоу для детей»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-title">Вопросы</h2>
+      <div class="faq__item">
+        <h3>Для какого возраста?</h3>
+        <p>Для детей любого возраста</p>
+      </div>
+      <div class="faq__item">
+        <h3>Есть ли подарки?</h3>
+        <p>Да, каждому участнику</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты</h2>
+      <p>Телефон: +1 234 567 890</p>
+      <a href="#buy" class="btn">Купить билет</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © PRO ACTION
+    </div>
+  </footer>
+
+</body>
+</html>
